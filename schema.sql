@@ -1,0 +1,2 @@
+CREATE TABLE contracts(id BIGINT AUTO_INCREMENT PRIMARY KEY,customer VARCHAR(120) NOT NULL,price_cents BIGINT NOT NULL,down_cents BIGINT NOT NULL);
+CREATE TABLE installments(contract_id BIGINT NOT NULL,number INT NOT NULL,due DATE NOT NULL,cents BIGINT NOT NULL,paid_at TIMESTAMP NULL,PRIMARY KEY(contract_id,number),FOREIGN KEY(contract_id) REFERENCES contracts(id));
